@@ -1,0 +1,311 @@
+/* CSS siguiendo principios de Material Design para un look profesional y moderno */
+:root {
+    --primary-color: #1D334A; 
+    --primary-light: #2A527A; 
+    --secondary-color: #FF9800; 
+    --text-color: #212121;
+    --text-light: #616161; 
+    --bg-color: #E0E5E9; 
+    --card-bg-color: #fff;
+    --shadow-color: rgba(0,0,0,0.05);
+}
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.8rem 3rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+header img {
+    margin-right: 15px;
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1.5rem;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.7rem 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+nav a:hover, nav a:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+main {
+    padding: 2.5rem 3rem; 
+    max-width: 1300px;
+    margin: 0 auto;
+}
+.screen {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+.screen.active {
+    display: block;
+}
+.card {
+    background-color: var(--card-bg-color);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 8px var(--shadow-color);
+    margin-bottom: 2.5rem;
+}
+h1, h2 {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 0;
+}
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 0.5rem;
+}
+h2 {
+    font-size: 1.8rem;
+    color: var(--text-color);
+}
+
+/* ESTILOS DE MOSAICO (CUADRÍCULA) PARA MIS CURSOS */
+.course-mosaico {
+    display: grid;
+    gap: 1.5rem; /* Espacio más ajustado como en la imagen */
+    /* Cuatro columnas iguales para coincidir con la imagen */
+    grid-template-columns: repeat(4, 1fr); 
+}
+/* Estilo de la tarjeta de curso para coincidir con la imagen */
+.course-item {
+    /* Quitamos el padding del .card y lo ajustamos aquí */
+    padding: 1.5rem 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    background-color: var(--card-bg-color); /* Fondo blanco */
+    border-radius: 8px; /* Ligeramente más redondeado que un borde duro */
+    
+    /* Flexbox para alinear contenido (Imagen arriba, texto abajo) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: box-shadow 0.3s;
+    height: 100%; 
+}
+.course-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* Sombra al pasar el mouse */
+}
+
+.course-item img {
+    /* Ajustar tamaño y forma de la imagen (más pequeñas, sin borde) */
+    width: 60px; 
+    height: auto;
+    object-fit: contain; /* Para que la imagen se vea completa */
+    border-radius: 0; /* Sin borde circular */
+    margin-bottom: 0.5rem;
+    border: none;
+}
+.course-item h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+.course-item p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    flex-grow: 1; 
+    line-height: 1.4;
+    padding-bottom: 1rem; /* Espacio antes del botón */
+}
+
+/* Ajuste para dispositivos más pequeños */
+@media (max-width: 1200px) {
+    .course-mosaico {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Se ajusta a 3 o 2 columnas si es más pequeño */
+    }
+}
+@media (max-width: 768px) {
+    .course-mosaico {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+/* FIN ESTILOS DE MOSAICO */
+
+
+/* Estilos de botones y formularios (Manteniendo el profesionalismo) */
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+.btn:hover, .btn:focus {
+    background-color: #132435; /* Tono de azul más oscuro al pasar el mouse */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Botón de Práctica (Ajuste para que sea un bloque dentro de la tarjeta) */
+.btn-practice {
+    background-color: #007BFF; /* CAMBIO: Azul brillante y llamativo */
+    color: white;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+    white-space: nowrap;
+    margin-top: auto; /* Empuja el botón al final de la tarjeta */
+    width: 100%;
+    box-sizing: border-box;
+}
+.btn-practice:hover {
+    background-color: #0056b3; /* Tono más oscuro al pasar el mouse */
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.form-group label {
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+.form-group input, .form-group select {
+    padding: 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background-color: #fafafa;
+}
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--primary-light);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(42, 82, 122, 0.2); /* Sombra de primary-light ajustada */
+    background-color: #fff;
+}
+
+/* Buscar */
+#search-input {
+    width: 95%;
+    max-width: 600px;
+    margin: 0 auto 1rem auto;
+    display: block;
+}
+#buscar .btn {
+    width: 250px;
+    margin-top: 1rem;
+
+    display: block;
+    margin: 1rem auto;
+}
+
+/* Botón de Volver */
+.btn-volver {
+    background-color: #0056b3; /* Mantenido como un verde oscuro para que contraste con los azules, pero podría ajustarse a un tono de azul secundario como #2A527A */
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 800;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+.btn-volver:hover {
+    background-color: #424242;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #eee;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    border-top: 1px solid #ddd;
+    margin-top: 3rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Nuevo CSS para el Título en Movimiento */
+@keyframes slide {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(30px); } /* Mueve el texto 30px a la derecha */
+    100% { transform: translateX(0); }
+}
+
+#moving-title {
+    display: inline-block; /* Necesario para que la animación funcione */
+    animation: slide 30s ease-in-out infinite; /* 30s para un movimiento lento */
+}
+
+/* Estilos para reflejar los bordes en las tablas dentro de los cursos */
+#mis-cursos table, 
+#mis-cursos th, 
+#mis-cursos td {
+    border: 1px solid #c0c0c0; /* Borde gris claro */
+    border-collapse: collapse !important; /* Asegura que los bordes se vean */
+}
+
+#mis-cursos table {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#mis-cursos th, 
+#mis-cursos td {
+    padding: 10px;
+    text-align: left;
+}
+/* Aseguramos que el color de fondo de las celdas sea blanco para no tener conflictos */
+#mis-cursos tbody tr {
+    background-color: var(--card-bg-color) !important;
+}
+#mis-cursos tbody tr:nth-child(odd) {
+    background-color: #f7f7f7 !important;
+}

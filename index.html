@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula del Saber - Cursos TIC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <img src="img/Logo.jpg" alt="Logo" width="100" style="border-radius: 10%;" >
+        <div class="logo"><span id="moving-title">Aula del Saber_Conocimientos Sin Limites</span></div>
+        <nav>
+            <ul>
+                <li><a href="#" data-screen="inicio">Inicio</a></li>
+                <li><a href="#" data-screen="buscar">Buscar</a></li>
+                <li><a href="#" data-screen="mis-cursos">Mis Cursos</a></li>
+                <li><a href="#" data-screen="mi-cuenta">Mi Cuenta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="screen active">
+            <div class="card">
+                <h1>Bienvenido a Aula del Saber</h1>
+                <p>Tu plataforma para aprender y dominar las Tecnologías de la Información y Comunicación.
+            </div>
+            <div class="card">
+                <img src="img/Noticias-Internacionales.gif" alt="Noticia" width="100" style="border-radius: 60%;" >
+                <h2>Noticias Recientes</h2>
+                <p> <img src="img/Ciberseguridad.jpg" alt="Ciberseguridad" style="width: 200px; height: auto; float: left; margin: 0 20px 20px 0; border-radius: 10% ;">   ¡Nuevos cursos de Inteligencia Artificial y Ciberseguridad disponibles ahora!</p>
+    
+
+                <p>¡Pronto, Nuevas Noticias!</p>
+            </div>
+            <div class="card">
+                <img src="img/OFERTA-ESPECIAL.gif" alt="Promociones" width="100" style="border-radius: 60%;" >
+                <h2>Promociones</h2>
+                <p>Aprovecha nuestro 20% de descuento en todos los cursos este mes. ¡No te lo pierdas!</p>
+                <p>Aprovecha nuestro 2*1 por tiempo limitado. 
+                    ¡Quedan pocos Cupos!
+                </p>
+            </div>
+        </section>
+
+        <section id="mis-cursos" class="screen">
+            <h1>Mis Cursos</h1>
+            <div class="course-mosaico">
+                <div class="card course-item" data-course-id="htmlcss">
+                    <img src="img/Html.jpg" alt="Logo de Html" width="100">
+                    <h3>Curso: HTML y CSS</h3>
+                    <p>Dominio básico para la creación de interfaces web.</p>
+                    <button class="btn-practice" onclick="ComenzarCurso('htmlcss')">Comenzar</button>
+                </div>
+                <div class="card course-item" data-course-id="JavaScript">
+                    <img src="img/Javas.jpg" alt="Logo de JavaScript" width="100">
+                    <h3>Curso: JavaScript Avanzado</h3>
+                    <p>Interactividad y desarrollo de aplicaciones web dinámicas.</p>
+                    <button class="btn-practice" onclick="ComenzarCurso('JavaScript')">Comenzar</button>
+                </div>
+                <div class="card course-item" data-course-id="Python">
+                    <img src="img/Phyton.jpg" alt="Logo de Phyton" width="100">
+                    <h3>Curso: Phyton para Principiantes</h3>
+                    <p>Aprende a programar en Phyton de una manera basica y sencilla.</p>
+                    <button class="btn-practice" onclick="ComenzarCurso('Python')">Comenzar</button>
+                </div>                              
+                <div class="card course-item" data-course-id="java">
+                     <img src="img/java.jpg" alt="Logo de Java" width="100">
+                    <h3>Curso: Java</h3>
+                    <p>Diseñado para dominar con facilidad la POO.</p>
+                    <button class="btn-practice" onclick="ComenzarCurso('java')">Comenzar</button>
+                </div>                
+            </div>
+            
+        </section>
+     <section id="buscar" class="screen">
+            <div class="card">
+                        <img src="img/Buscar.webp" alt="Buscar" width="100" style="border-radius: 10%;" >
+                <h1>Buscar Cursos</h1>
+                <p>Usa la barra de búsqueda para encontrar el curso perfecto para ti.</p>
+                <form onsubmit="event.preventDefault(); buscarCurso();"> 
+                    <div class="form-group">
+                        <label for="search-input">Buscar:</label>
+                        <input type="text" id="search-input" placeholder="Ej: Python, Html, Java">
+                        <div id="suggestions"></div>
+                        <button type="submit" class="btn">Buscar</button>
+                    </div>
+                </form>
+            </div>
+            <div id="resultados-busqueda" class="course-mosaico">
+                </div>
+        </section>
+
+        <section id="mi-cuenta" class="screen">
+            <div class="card">
+               <img src="img/cuenta.jpg" alt="Logo de cuenta" width="80" style="border-radius: 30%;"> <h1>Mi Cuenta</h1> 
+                <div id="account-actions">
+                    <p>Aquí puedes gestionar tu perfil.</p>
+                    <button class="btn" onclick="showScreen('login')">Iniciar Sesión</button>
+                    <button class="btn btn-secondary" onclick="showScreen('registro')">Registro</button>
+                    <button class="btn" onclick="showScreen('pagos')">Pagos</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="registro" class="screen">
+            <button class="btn-volver" onclick="showScreen('mi-cuenta')">← Volver a Mi Cuenta</button>
+                <h1>Mi Cuenta</h1>
+            <div class="card">
+                <h1>Registro</h1>
+                <img src="img/Registro.gif" alt="Registro" width="100" style="border-radius: 60%;" >
+                <form>
+                    <div class="form-group">
+                        <label for="reg-nombre">Nombre:</label>
+                        <input type="text" id="reg-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email:</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-telef">Telefono:</label>
+                        <input type="Telefono" id="reg-pass" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-pass">Contraseña:</label>
+                        <input type="password" id="reg-pass" required>
+                    </div>
+                    <button type="submit" class="btn">Registrarse</button>
+                </form>
+            </div>
+        </section>
+        
+        <section id="login" class="screen">
+                        <button class="btn-volver" onclick="showScreen('mi-cuenta')">← Volver a Mi Cuenta</button>
+                <h1>Mi Cuenta</h1>
+            <div class="card">
+                 <img src="img/Login.gif" alt="Login" width="100" style="border-radius: 60%;" >
+                <h1>Iniciar Sesión</h1>
+                <form>
+                    <div class="form-group">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-pass">Contraseña:</label>
+                        <input type="password" id="login-pass" required>
+                    </div>
+                    <button type="submit" class="btn">Acceder</button>
+                </form>
+            </div>
+        </section>
+        
+        <section id="pagos" class="screen">
+            <button class="btn-volver" onclick="showScreen('mi-cuenta')">← Volver a Mi Cuenta</button>
+                <h1>Mi Cuenta</h1>
+            <img src="img/Historial de pagos.webp" alt="Historial" width="100" style="border-radius: 60%;" >
+            <div class="card">
+                <h1>Historial de Pagos</h1>
+                <p>Aquí se mostraran los pagos realizados por el usuario.</p>
+                <button class="btn" onclick="showScreen('registrar-pago')">Registrar Nuevo Pago</button>
+            </div>
+        </section>
+    
+        <section id="registrar-pago" class="screen">
+            
+            <div class="card">
+                <button class="btn-volver" onclick="showScreen('pagos')">← Volver a Pagos</button>
+                <h1>Registrar Pago</h1>
+                 <img src="img/pago-tarjeta.gif" alt="Pago" width="100" style="border-radius: 60%;" >
+                <form>
+                    <div class="form-group">
+                        <label for="pago-fecha">Fecha de Pago:</label>
+                        <input type="date" id="pago-fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pago-banco">Banco/Método:</label>
+                        <input type="text" id="pago-banco" placeholder="Ej: Banco Occidental, PayPal, etc." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pago-valor">Valor:</label>
+                        <input type="number" id="pago-valor" placeholder="100.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pago-comprobante">Comprobante (Adjuntar Archivo):</label>
+                        <input type="file" id="pago-comprobante" accept="image/*, application/pdf" required>
+                    </div>
+                    <button type="submit" class="btn">Confirmar Registro</button>
+                </form>
+            </div>
+        </section>
+         <footer>
+        Aula del Saber - Todos los derechos Reservados ® 2025
+    </footer>
+
+    </main>
+
+</body>
+<script src="main.js"></script>
+</html>
